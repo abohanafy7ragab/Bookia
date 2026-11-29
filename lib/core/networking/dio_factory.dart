@@ -10,9 +10,9 @@ class DioFactory {
   static init() {
     dio = Dio(BaseOptions(baseUrl: ApiEndpoints.baseUrl,
     headers: {
-      "Accept":"application/json",
-      "Content-Type":"application/json",
-      "Authorization":"Bearar ${LocalHelper.prefs?.get(AppContants.token)}"
+      "accept":"application/json",
+      "content-Type":"application/json",
+      "Authorization":"Bearer ${LocalHelper.prefs?.get(AppContants.token)}"
     }
     ));
     dio?.interceptors.add(PrettyDioLogger(

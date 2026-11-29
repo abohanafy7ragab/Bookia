@@ -3,5 +3,5 @@ class ApiEndpoints {
   static const String login = "login";
   static const String bestseller = "products-bestseller";
   static const String search = "products-search";
-  static const String BookDetals = "products/";
+  static const String bookDetails = "products";
 }

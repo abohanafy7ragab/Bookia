@@ -28,7 +28,7 @@ class ProfileScreen extends StatelessWidget {
               children: [
                 20.horizontalSpace,
                 Text(
-                  "data",
+                  "Profile",
                   style: AppTextStyle.f20regular.copyWith(fontSize: 24.sp),
                 ),
                 GestureDetector(
@@ -121,7 +121,7 @@ class ProfileScreen extends StatelessWidget {
                   return Row(
                     children: [
                       CircleAvatar(
-                        backgroundImage: Image.network(profile?.image ?? "")
+                        backgroundImage: Image.network(state.profile?.data?.image ?? "")
                             .image,
                         radius: 40,
                       ),
@@ -130,13 +130,13 @@ class ProfileScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            profile?.name ?? "",
+                            state.profile?.data?.name ?? "",
                             style: AppTextStyle.f20regular,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
                           Text(
-                            profile?.email ?? "",
+                            state.profile?.data?.email ?? "",
                             style: AppTextStyle.f14darkGray.copyWith(
                               color: AppColors.gray,
                             ),
@@ -147,10 +147,15 @@ class ProfileScreen extends StatelessWidget {
                       ),
                     ],
                   );
+                }else if(state is GetProfileError){
+                  return SizedBox(
+                    height: 80.h,
+                    child: Text("error state")
+                  );
                 }else{
                   return SizedBox(
                     height: 80.h,
-                    child: Text("Error")
+                    child: Text("error")
                   );
                 }
               },

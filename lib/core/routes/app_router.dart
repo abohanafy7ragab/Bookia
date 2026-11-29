@@ -14,6 +14,8 @@ import 'package:bookia/features/home/presentation/cubit/cubit/slider_cubit.dart'
 import 'package:bookia/features/home/presentation/cubit/home_cubit.dart';
 import 'package:bookia/features/home/presentation/ui/home_screen.dart';
 import 'package:bookia/features/home/presentation/ui/search_screen.dart';
+import 'package:bookia/features/profile/presentation/cubit/profile_cubit.dart';
+import 'package:bookia/features/profile/presentation/ui/profile_screen.dart';
 import 'package:bookia/features/welcome/presentation/ui/welcome_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -34,14 +36,17 @@ class AppRouter {
         return MaterialPageRoute(builder: (_) => WelcomeScreen());
       case AppRoutes.homeScreen:
         return MaterialPageRoute(
-          builder: (_) =>// داخل قائمة الشاشات في BottomNavBarScreen
-          MultiBlocProvider(
-            providers: [
-              BlocProvider(create: (_) => HomeCubit()..getBestSellerBooks()),
-              BlocProvider(create: (_) => SliderCubit()..getSlider()),
-            ],
-            child: HomeScreen(),
-          ),
+          builder:
+              (_) => // داخل قائمة الشاشات في BottomNavBarScreen
+              MultiBlocProvider(
+                providers: [
+                  BlocProvider(
+                    create: (_) => HomeCubit()..getBestSellerBooks(),
+                  ),
+                  BlocProvider(create: (_) => SliderCubit()..getSlider()),
+                ],
+                child: HomeScreen(),
+              ),
         );
       case AppRoutes.registerScreen:
         return MaterialPageRoute(
@@ -80,6 +85,13 @@ class AppRouter {
         return MaterialPageRoute(builder: (_) => CreateNewPasswordScreen());
       case AppRoutes.PasswordChangedScreen:
         return MaterialPageRoute(builder: (_) => PasswordChangedScreen());
+      case AppRoutes.profileScreen:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (context) => ProfileCubit()..getProfile(),
+            child: ProfileScreen(),
+          ),
+        );
     }
     return null;
   }

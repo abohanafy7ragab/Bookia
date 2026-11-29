@@ -25,8 +25,10 @@
 #cart screen
 <img width="852" height="1802" alt="image" src="https://github.com/user-attachments/assets/2fe65e78-d929-405a-847e-0d2a9c6864cc" />
 
+
 #profile screen
-<img width="852" height="1802" alt="image" src="https://github.com/user-attachments/assets/220e5403-dc4a-437a-9672-84f16814500d" />
+<img width="670" height="1415" alt="image" src="https://github.com/user-attachments/assets/de94d522-6746-4f35-80a6-a7ea1397647e" />
+
 
 #forget password screen
 <img width="695" height="1470" alt="image" src="https://github.com/user-attachments/assets/5563f8de-e0b8-4e6f-9412-76a44afe697a" />
