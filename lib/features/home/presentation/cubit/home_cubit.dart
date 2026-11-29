@@ -8,8 +8,16 @@ part 'home_state.dart';
 
 class HomeCubit extends Cubit<HomeState> {
   HomeCubit() : super(HomeInitial());
-
-  Future<void> getBestSellerBooks() async {
+  Future<void> search(String text) async {
+      emit(SearchLaoding());
+      final data = await HomeRepo.search(text);
+      if (data is List<Products>?) {
+        emit(SearchSuccess(products: data));
+      } else {
+        emit(SearchError());
+      }
+    }
+  Future<void> getBestSellerBooks () async {
     emit(GetBestSellerLaoding());
     try {
       final response = await HomeRepo.getBestSellerBooks();
@@ -24,13 +32,7 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
-  Future<void> search(String text) async {
-    emit(SearchLaoding());
-    final data = await HomeRepo.search(text);
-    if (data is List<Products>?) {
-      emit(SearchSuccess(products: data));
-    } else {
-      emit(SearchError());
-    }
-  }
+  
+
+  
 }

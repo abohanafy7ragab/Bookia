@@ -10,7 +10,8 @@
 <img width="760" height="1605" alt="image" src="https://github.com/user-attachments/assets/c0245da8-87d8-4c9c-b3e4-185b80710371" />
 
 #home screen
-<img width="795" height="1680" alt="image" src="https://github.com/user-attachments/assets/96792fa1-6c3a-4192-b422-beb769a87ae1" />
+<img width="670" height="1415" alt="image" src="https://github.com/user-attachments/assets/efc24cbc-8985-44a9-ac8b-8e04b429333f" />
+
 
 #search screen
 <img width="752" height="1590" alt="image" src="https://github.com/user-attachments/assets/c4d47fb9-5a8b-4cb7-8c19-92567919d3a1" />

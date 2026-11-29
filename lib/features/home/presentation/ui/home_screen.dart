@@ -1,9 +1,11 @@
 import 'package:bookia/core/routes/app_routes.dart';
+import 'package:bookia/core/theme/app_colors.dart';
 import 'package:bookia/core/theme/app_text_style.dart';
 import 'package:bookia/features/home/data/models/Books_model.dart';
+import 'package:bookia/features/home/presentation/cubit/cubit/slider_cubit.dart';
 import 'package:bookia/features/home/presentation/cubit/home_cubit.dart';
 import 'package:bookia/features/home/presentation/ui/widgets/book_item.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -18,62 +20,113 @@ class HomeScreen extends StatelessWidget {
     return SafeArea(
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 12.w),
-        child: Column(
-          children: [
-            10.verticalSpace,
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
-                  children: [
-                    Image.asset(
-                      "assets/images/book.png",
-                      width: 24.w,
-                      height: 24.h,
-                      fit: BoxFit.contain,
-                    ),
-                    7.horizontalSpace,
-                    Text(
-                      "Bookia",
-                      style: AppTextStyle.f20regular.copyWith(fontSize: 22.sp),
-                    ),
-                  ],
-                ),
-                GestureDetector(
-                  onTap: () {
-                    Navigator.pushNamed(context, AppRoutes.searchScreen);
-                  },
-                  child: Icon(Icons.search, size: 24),
+        child: CustomScrollView(
+          slivers: [
+            // 10.verticalSpace,
+            SliverAppBar(
+              pinned: true,
+              elevation: 0,
+              scrolledUnderElevation: 0,
+              backgroundColor: AppColors.bgColor,
+              title: Row(
+                children: [
+                  Image.asset(
+                    "assets/images/book.png",
+                    width: 24.w,
+                    height: 24.h,
+                    fit: BoxFit.contain,
+                  ),
+                  7.horizontalSpace,
+                  Text(
+                    "Bookia",
+                    style: AppTextStyle.f20regular.copyWith(fontSize: 22.sp),
+                  ),
+                ],
+              ),
+              actions: [
+                IconButton(
+                  icon: const Icon(Icons.search),
+                  onPressed: () =>
+                      Navigator.pushNamed(context, AppRoutes.searchScreen),
                 ),
               ],
             ),
-            30.verticalSpace,
-            Expanded(
-              child: BlocBuilder<HomeCubit, HomeState>(
+
+            SliverToBoxAdapter(
+              child: BlocBuilder<SliderCubit, SliderState>(
                 builder: (context, state) {
-                  if (state is GetBestSellerLaoding) {
+                  if (state is SliderLaoding) {
+                    // print("loading");
                     return Skeletonizer(
-                      child: GridView.builder(
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
-                          childAspectRatio: .55,
-                          mainAxisSpacing: 14.h,
-                          crossAxisSpacing: 18.h,
-                        ),
-                        itemBuilder: (context, index) {
-                          return BookItem(
-                            product: Products(
-                              image: "https://www.magnific.com/free-photos-vectors/book",
-                              name: "test",
-                              price: "99",
-                            ),
+                      child: CarouselSlider(
+                        options: CarouselOptions(height: 150.h),
+                        items: [1, 2, 3, 4, 5].map((i) {
+                          return Builder(
+                            builder: (BuildContext context) {
+                              return Container(
+                                width: MediaQuery.of(context).size.width-46.w,
+                                // margin: EdgeInsets.symmetric(horizontal: 5.0),
+                                decoration: BoxDecoration(color: Colors.amber),
+                                child: Text(
+                                  'text $i',
+                                  style: TextStyle(fontSize: 16.0),
+                                ),
+                              );
+                            },
                           );
-                        },
-                        itemCount: 6,
+                        }).toList(),
                       ),
                     );
-                  } else if (state is GetBestSellersuccess) {
-                    return GridView.builder(
+                  } else if (state is SliderSuccess) {
+                    return CarouselSlider(
+                      options: CarouselOptions(
+                      height: 150.0.h,
+                      autoPlay: true,
+                      enlargeCenterPage: true,
+                      ),
+                      items: state.images?.map((i) {
+                        return Builder(
+                          builder: (BuildContext context) {
+                            return Container(
+                              // height: 150.h,
+                              width: MediaQuery.of(context).size.width - 95.w,
+                              // margin: EdgeInsets.symmetric(horizontal: 5.0),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(10.r),
+                              ),
+                              child: Image.network("${i.image}"),
+                            );
+                          },
+                        );
+                      }).toList(),
+                    );
+                  } else if(state is SliderError){
+                    return SizedBox(
+                      height: 150.h,
+                      child: Center(child: Text("error stste")),
+                    );
+                  }else{
+                    return SizedBox(
+                      height: 150.h,
+                      child: Center(child: Text("error")),
+                    );
+              
+                  }
+                },
+              ),
+            ),
+            // Text("data"),
+            // 10.verticalSpace,
+            SliverToBoxAdapter(
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Text("Best Seller",style: AppTextStyle.f20regular.copyWith(fontSize: 24.sp),)),
+            ),
+            BlocBuilder<HomeCubit, HomeState>(
+              builder: (context, state) {
+                if (state is GetBestSellerLaoding) {
+                  return Skeletonizer.sliver(
+                    child: SliverGrid.builder(
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 2,
                         childAspectRatio: .55,
@@ -81,16 +134,35 @@ class HomeScreen extends StatelessWidget {
                         crossAxisSpacing: 18.h,
                       ),
                       itemBuilder: (context, index) {
-                        return BookItem(product: state.products?[index]);
+                        return BookItem(
+                          product: Products(
+                            image: "https://www.magnific.com/free-photos-vectors/book",
+                            name: "test",
+                            price: "99",
+                          ),
+                        );
                       },
-                      itemCount: state.products?.length,
-                    );
-                  } else if(state is GetBestSellerError){
-                    return Center(child: Text(state.error??""));
-                  }
-                  return Center(child: Text("error"));
-                },
-              ),
+                      itemCount: 6,
+                    ),
+                  );
+                } else if (state is GetBestSellersuccess) {
+                  return SliverGrid.builder(
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 2,
+                      childAspectRatio: .55,
+                      mainAxisSpacing: 14.h,
+                      crossAxisSpacing: 18.h,
+                    ),
+                    itemBuilder: (context, index) {
+                      return BookItem(product: state.products?[index]);
+                    },
+                    itemCount: state.products?.length,
+                  );
+                } else if (state is GetBestSellerError) {
+                  return SliverToBoxAdapter(child: Center(child: Text(state.error ?? "")));
+                }
+                return SliverToBoxAdapter(child: Center(child: Text("error")));
+              },
             ),
           ],
         ),

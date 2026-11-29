@@ -1,16 +1,16 @@
 import 'package:bookia/core/theme/app_colors.dart';
 import 'package:bookia/features/cart/presentation/ui/cart_screen.dart';
+import 'package:bookia/features/home/presentation/cubit/cubit/slider_cubit.dart';
 import 'package:bookia/features/home/presentation/cubit/home_cubit.dart';
 import 'package:bookia/features/home/presentation/ui/home_screen.dart';
 import 'package:bookia/features/profile/presentation/cubit/profile_cubit.dart';
 import 'package:bookia/features/profile/presentation/ui/profile_screen.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 // ignore: must_be_immutable
 class BottmNavBarScreen extends StatefulWidget {
-  new({super.key});
+  const new({super.key});
 
   @override
   State<BottmNavBarScreen> createState() => _BottmNavBarScreenState();
@@ -19,10 +19,14 @@ class BottmNavBarScreen extends StatefulWidget {
 class _BottmNavBarScreenState extends State<BottmNavBarScreen> {
   int index = 0;
   List<Widget> screens = [
-    BlocProvider(
-      create: (context) => HomeCubit()..getBestSellerBooks(),
-      child: HomeScreen(),
-    ),
+    // داخل قائمة الشاشات في BottomNavBarScreen
+  MultiBlocProvider(
+    providers: [
+      BlocProvider(create: (_) => HomeCubit()..getBestSellerBooks()),
+      BlocProvider(create: (_) => SliderCubit()..getSlider()),
+    ],
+    child: HomeScreen(),
+  ),
     CartScreen(),
     BlocProvider(create: (context) => ProfileCubit()..getProfile(),
      child: ProfileScreen()),

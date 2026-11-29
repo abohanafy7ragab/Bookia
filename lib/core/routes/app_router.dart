@@ -10,11 +10,11 @@ import 'package:bookia/features/forget_password/presentation/ui/create_new_passw
 import 'package:bookia/features/forget_password/presentation/ui/forget_password_screen.dart';
 import 'package:bookia/features/forget_password/presentation/ui/otp_verifcation.dart';
 import 'package:bookia/features/forget_password/presentation/ui/password_changed_screen.dart';
+import 'package:bookia/features/home/presentation/cubit/cubit/slider_cubit.dart';
 import 'package:bookia/features/home/presentation/cubit/home_cubit.dart';
 import 'package:bookia/features/home/presentation/ui/home_screen.dart';
 import 'package:bookia/features/home/presentation/ui/search_screen.dart';
 import 'package:bookia/features/welcome/presentation/ui/welcome_screen.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -34,8 +34,12 @@ class AppRouter {
         return MaterialPageRoute(builder: (_) => WelcomeScreen());
       case AppRoutes.homeScreen:
         return MaterialPageRoute(
-          builder: (_) => BlocProvider(
-            create: (context) => HomeCubit()..getBestSellerBooks(),
+          builder: (_) =>// داخل قائمة الشاشات في BottomNavBarScreen
+          MultiBlocProvider(
+            providers: [
+              BlocProvider(create: (_) => HomeCubit()..getBestSellerBooks()),
+              BlocProvider(create: (_) => SliderCubit()..getSlider()),
+            ],
             child: HomeScreen(),
           ),
         );

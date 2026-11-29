@@ -25,3 +25,5 @@ final class SearchSuccess extends HomeState {
   final List<Products>? products;
   SearchSuccess({required this.products});
 }
+
+

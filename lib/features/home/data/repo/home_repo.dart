@@ -1,4 +1,5 @@
 import 'package:bookia/features/home/data/models/Books_model.dart';
+import 'package:bookia/features/home/data/models/slider_images.dart';
 import 'package:dio/dio.dart';
 
 class HomeRepo {
@@ -13,11 +14,8 @@ class HomeRepo {
         BooksModel books = BooksModel.fromJson(response.data);
         return books;
       }
-    } catch (e) {
-      
-    }
+    } catch (e) {}
   }
-  
 
   static Dio dio2 = Dio();
   static Future<List<Products?>?> search(String text) async {
@@ -35,6 +33,23 @@ class HomeRepo {
       }
     } catch (e) {
       return null;
+    }
+  }
+
+  static Dio dio3 = Dio();
+  static  slider() async {
+    try {
+      final response = await dio3.get(
+        "https://codingarabic.eraapro.com/api/sliders",
+      );
+      if (response.statusCode == 200) {
+        SliderResponse slider = SliderResponse.fromJson(response.data);
+        return slider.data.sliders;
+      } else {
+        return Error();
+      }
+    } catch (e) {
+      return Error();
     }
   }
 }

@@ -1,4 +1,3 @@
-import 'package:bookia/core/routes/app_routes.dart';
 import 'package:bookia/core/theme/app_text_style.dart';
 import 'package:bookia/core/widgets/app_button.dart';
 import 'package:flutter/cupertino.dart';
@@ -36,11 +35,10 @@ class PasswordChangedScreen extends StatelessWidget {
             AppButton(
               text: "Back to Login",
               onTap: () {
-                Navigator.pushNamedAndRemoveUntil(
-                  context,
-                  AppRoutes.loginScreen,
-                  (j) => false,
-                );
+                Navigator.pop(context);
+                Navigator.pop(context);
+                Navigator.pop(context);
+                Navigator.pop(context);
               },
             ),
           ],

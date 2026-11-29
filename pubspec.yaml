@@ -43,6 +43,7 @@ dependencies:
   skeletonizer: ^3.0.0
   pretty_dio_logger: ^1.4.0
   pin_code_fields: ^10.1.2
+  carousel_slider: ^5.1.2
   
 
 dev_dependencies:
