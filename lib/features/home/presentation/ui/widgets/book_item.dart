@@ -1,21 +1,26 @@
 import 'package:bookia/core/routes/app_routes.dart';
 import 'package:bookia/core/theme/app_colors.dart';
 import 'package:bookia/core/theme/app_text_style.dart';
+import 'package:bookia/features/cart/presentation/cubit/add_to_cart_cubit.dart';
 import 'package:bookia/features/home/data/models/Books_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class BookItem extends StatelessWidget {
   final Products? product;
-  const new({super.key, required this.product});
+  final int productId;
+  const new({super.key, required this.product, required this.productId});
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        Navigator.pushNamed(context, AppRoutes.bookDetailsScreen,
-        arguments: product?.id
+        Navigator.pushNamed(
+          context,
+          AppRoutes.bookDetailsScreen,
+          arguments: product?.id,
         );
       },
       child: Container(
@@ -58,15 +63,23 @@ class BookItem extends StatelessWidget {
                     "\$${product?.price ?? ""}",
                     style: AppTextStyle.bookPriceItem,
                   ),
-                  Container(
-                    width: 73.w,
-                    height: 28.h,
-                    decoration: BoxDecoration(
-                      color: AppColors.dark,
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                    child: Center(
-                      child: Text("buy", style: TextStyle(color: Colors.white)),
+                  GestureDetector(
+                    onTap: () {
+                      context.read<AddToCartCubit>().addToCart(productId);
+                    },
+                    child: Container(
+                      width: 73.w,
+                      height: 28.h,
+                      decoration: BoxDecoration(
+                        color: AppColors.dark,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                      child: Center(
+                        child: Text(
+                          "buy",
+                          style: TextStyle(color: Colors.white),
+                        ),
+                      ),
                     ),
                   ),
                 ],

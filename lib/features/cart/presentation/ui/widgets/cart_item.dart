@@ -1,10 +1,14 @@
 import 'package:bookia/core/theme/app_colors.dart';
 import 'package:bookia/core/theme/app_text_style.dart';
+import 'package:bookia/features/cart/data/models/cart.dart';
+import 'package:bookia/features/cart/presentation/cubit/cubit/update_cart_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class CartItem extends StatelessWidget {
-  const new({super.key});
+class CartItem2 extends StatelessWidget {
+  final CartItem cartItem;
+  const new({super.key, required this.cartItem});
 
   @override
   Widget build(BuildContext context) {
@@ -17,14 +21,17 @@ class CartItem extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10.r),
-        color:AppColors.containerLightTheme,
-        border: Border.all(
-          color: AppColors.border
-        )
+        color: AppColors.containerLightTheme,
+        border: Border.all(color: AppColors.border),
       ),
       child: Row(
         children: [
-          Image.asset("assets/images/book_image.png",height: 105.h,width:94.w,fit: BoxFit.cover,),
+          Image.network(
+            "${cartItem.itemProductImage}",
+            height: 105.h,
+            width: 94.w,
+            fit: BoxFit.cover,
+          ),
           20.horizontalSpace,
           SizedBox(
             height: 105.h,
@@ -36,26 +43,31 @@ class CartItem extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text("title",style:AppTextStyle.f20regular.copyWith(
-                      fontSize: 18.sp
-                    )),
+                    Expanded(
+                      child: Text(
+                        "${cartItem.itemProductName}",
+                        style: AppTextStyle.f20regular.copyWith(fontSize: 18.sp),
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 1,
+                      ),
+                    ),
                     Container(
-                      
                       padding: EdgeInsets.all(.1.r),
                       decoration: BoxDecoration(
-                        border: Border.all(
-                          width: 2 
-                        ),
-                        borderRadius: BorderRadius.circular(13.r)
+                        border: Border.all(width: 2),
+                        borderRadius: BorderRadius.circular(13.r),
                       ),
                       child: Center(child: Icon(Icons.close)),
-                    )
+                    ),
                   ],
                 ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    Text("price",style:AppTextStyle.f15dark),
+                    Text(
+                      "\$${cartItem.itemProductPriceAfterDiscount}",
+                      style: AppTextStyle.f15dark,
+                    ),
                   ],
                 ),
                 Row(
@@ -66,35 +78,52 @@ class CartItem extends StatelessWidget {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Container(
-                            width: 30,
-                            height: 30,
-                            decoration: BoxDecoration(
-                              color: AppColors.border
-                            ),
-                            child: Center(
-                              child: Icon(Icons.add),
+                          GestureDetector(
+                            onTap: () {
+                              context.read<UpdateCartCubit>().updateCart(
+                                cartItem.itemId ?? 0,
+                                cartItem.itemQuantity ?? 4 + 1,
+                              );
+                              // context.read<AddToCartCubit>().cart2();
+                            },
+                            child: Container(
+                              width: 30,
+                              height: 30,
+                              decoration: BoxDecoration(
+                                color: AppColors.border,
+                              ),
+                              child: Center(child: Icon(Icons.add)),
                             ),
                           ),
-                          Text("co",style: AppTextStyle.f18Black600,),
-                          Container(
-                            width: 30,
-                            height: 30,
-                            decoration: BoxDecoration(
-                              color: AppColors.border
+                          Text(
+                            "${cartItem.itemQuantity}",
+                            style: AppTextStyle.f18Black600,
+                          ),
+                          GestureDetector(
+                            onTap: () {
+                              context.read<UpdateCartCubit>().updateCart(
+                                cartItem.itemId ?? 0,
+                                cartItem.itemQuantity ?? 4 - 1,
+                              );
+                              // context.read<AddToCartCubit>().cart2();
+                            },
+                            child: Container(
+                              width: 30,
+                              height: 30,
+                              decoration: BoxDecoration(
+                                color: AppColors.border,
+                              ),
+                              child: Center(child: Icon(Icons.remove)),
                             ),
-                            child: Center(
-                              child: Icon(Icons.remove),
-                            ),
-                          )
+                          ),
                         ],
                       ),
-                    )
+                    ),
                   ],
-                )
+                ),
               ],
             ),
-          )
+          ),
         ],
       ),
     );

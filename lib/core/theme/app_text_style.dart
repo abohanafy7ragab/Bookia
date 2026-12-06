@@ -40,5 +40,8 @@ class AppTextStyle {
   static TextStyle f16grayRegular = TextStyle(
     color: AppColors.gray,fontSize: 16.sp
   );
+  static TextStyle f20gray700 = TextStyle(
+    color: AppColors.gray,fontSize: 20.sp,fontWeight: FontWeight(700)
+  );
   
 }

@@ -23,7 +23,7 @@
 <img width="757" height="1600" alt="image" src="https://github.com/user-attachments/assets/a918694d-58cc-4839-98d7-75b15498dc13" />
 
 #cart screen
-<img width="852" height="1802" alt="image" src="https://github.com/user-attachments/assets/2fe65e78-d929-405a-847e-0d2a9c6864cc" />
+<img width="693" height="1463" alt="image" src="https://github.com/user-attachments/assets/1bd80763-1909-4e8b-94ca-5878748d2800" />
 
 
 #profile screen

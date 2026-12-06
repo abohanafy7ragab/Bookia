@@ -4,7 +4,6 @@ import 'package:dio/dio.dart';
 
 class HomeRepo {
   static Dio dio = Dio();
-
   static getBestSellerBooks() async {
     try {
       final response = await dio.get(
@@ -37,7 +36,7 @@ class HomeRepo {
   }
 
   static Dio dio3 = Dio();
-  static  slider() async {
+  static slider() async {
     try {
       final response = await dio3.get(
         "https://codingarabic.eraapro.com/api/sliders",

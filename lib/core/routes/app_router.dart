@@ -5,6 +5,9 @@ import 'package:bookia/features/auth/presntation/ui/register_screen.dart';
 import 'package:bookia/features/book_details/presentation/cubit/book_details_cubit.dart';
 import 'package:bookia/features/book_details/presentation/ui/book_details_screen.dart';
 import 'package:bookia/features/bottom_nav_bar/presentation/ui/bottm_nav_Bar_screen.dart';
+import 'package:bookia/features/cart/presentation/cubit/add_to_cart_cubit.dart';
+import 'package:bookia/features/cart/presentation/cubit/cubit/update_cart_cubit.dart';
+import 'package:bookia/features/cart/presentation/ui/cart_screen.dart';
 import 'package:bookia/features/forget_password/presentation/cubit/forget_password_cubit.dart';
 import 'package:bookia/features/forget_password/presentation/ui/create_new_password_screen.dart';
 import 'package:bookia/features/forget_password/presentation/ui/forget_password_screen.dart';
@@ -65,10 +68,12 @@ class AppRouter {
       case AppRoutes.bookDetailsScreen:
         int id = settings.arguments as int;
         return MaterialPageRoute(
-          builder: (_) => BlocProvider(
-            create: (context) => BookDetailsCubit()..getDetails(id),
-            child: BookDetailsScreen(),
-          ),
+          builder: (_) => MultiBlocProvider(
+           providers: [
+            BlocProvider(create: (_)=>AddToCartCubit()),
+            BlocProvider(create: (_)=>BookDetailsCubit()..getDetails(id)),
+          ],
+           child: BookDetailsScreen())
         );
       case AppRoutes.bottomNavBarScreen:
         return MaterialPageRoute(builder: (_) => BottmNavBarScreen());
@@ -91,6 +96,15 @@ class AppRouter {
             create: (context) => ProfileCubit()..getProfile(),
             child: ProfileScreen(),
           ),
+        );
+      case AppRoutes.cartScreen:
+        return MaterialPageRoute(
+          builder: (_) => MultiBlocProvider(
+           providers: [
+            BlocProvider(create: (_)=>AddToCartCubit()..cart()),
+            BlocProvider(create: (_)=>UpdateCartCubit()),
+          ],
+           child: CartScreen())
         );
     }
     return null;

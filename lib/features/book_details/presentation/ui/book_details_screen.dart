@@ -2,6 +2,7 @@ import 'package:bookia/core/theme/app_colors.dart';
 import 'package:bookia/core/theme/app_text_style.dart';
 import 'package:bookia/features/book_details/presentation/cubit/book_details_cubit.dart';
 import 'package:bookia/features/book_details/presentation/ui/widgets/arrow_back_and_save.dart';
+import 'package:bookia/features/cart/presentation/cubit/add_to_cart_cubit.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -24,6 +25,29 @@ class BookDetailsScreen extends StatelessWidget {
                 return Skeletonizer(
                   child: Column(
                     children: [
+                      BlocListener<AddToCartCubit,AddToCartState>(listener:(context, state) {
+                        if (state is AddToCartSuccess) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text('Added to cart'),
+                                backgroundColor: Colors.green,
+                                behavior: SnackBarBehavior.floating,
+                                duration: Duration(seconds: 2),
+                              ),
+                            );
+                          }else if(state is AddToCartError){
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text('Failed to add to cart'),
+                                backgroundColor: Colors.green,
+                                behavior: SnackBarBehavior.floating,
+                                duration: Duration(seconds: 2),
+                              ),
+                            );
+                          }
+                      },
+                      child: SizedBox.shrink(),
+                      ),
                       82.verticalSpace,
                       ClipRRect(
                         borderRadius: BorderRadiusGeometry.circular(7.r),
@@ -56,7 +80,7 @@ class BookDetailsScreen extends StatelessWidget {
                           ClipRRect(
                             borderRadius: BorderRadiusGeometry.circular(7.r),
                             child: Image.network(
-                              state.bookDetails?.image??"",
+                              state.bookDetails?.image ?? "",
                               width: 183.w,
                               height: 271.h,
                               fit: BoxFit.cover,
@@ -64,18 +88,18 @@ class BookDetailsScreen extends StatelessWidget {
                           ),
                           30.verticalSpace,
                           Text(
-                            state.bookDetails?.name??"",
+                            state.bookDetails?.name ?? "",
                             style: AppTextStyle.f30Regular,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                           ),
                           Text(
-                            state.bookDetails?.category??"",
+                            state.bookDetails?.category ?? "",
                             style: AppTextStyle.f15gold,
                           ),
                           22.verticalSpace,
                           Text(
-                            state.bookDetails?.description??"",
+                            state.bookDetails?.description ?? "",
                             style: AppTextStyle.f15dark.copyWith(
                               fontSize: 12.sp,
                             ),
@@ -83,10 +107,12 @@ class BookDetailsScreen extends StatelessWidget {
                         ],
                       ),
                     ),
-                    Positioned(top: 11.h,
-                    right: 0,
-                    left: 0,
-                     child: ArrowBackAndSave()),
+                    Positioned(
+                      top: 11.h,
+                      right: 0,
+                      left: 0,
+                      child: ArrowBackAndSave(),
+                    ),
                     Positioned(
                       bottom: 19.h,
                       right: 0,
@@ -96,23 +122,30 @@ class BookDetailsScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           Text(
-                            "\$${state.bookDetails?.price??""}",
+                            "\$${state.bookDetails?.price ?? ""}",
                             style: AppTextStyle.f30Regular.copyWith(
                               fontSize: 24.sp,
                             ),
                           ),
-                          Container(
-                            width: 212.w,
-                            height: 56.h,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(8.r),
-                              color: AppColors.dark,
-                            ),
-                            child: Center(
-                              child: Text(
-                                "Add To Cart",
-                                style: AppTextStyle.f20regular.copyWith(
-                                  color: AppColors.containerLightTheme,
+                          GestureDetector(
+                            onTap: () {
+                              context.read<AddToCartCubit>().addToCart(
+                                state.bookDetails?.id??0,
+                              );
+                            },
+                            child: Container(
+                              width: 212.w,
+                              height: 56.h,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(8.r),
+                                color: AppColors.dark,
+                              ),
+                              child: Center(
+                                child: Text(
+                                  "Add To Cart",
+                                  style: AppTextStyle.f20regular.copyWith(
+                                    color: AppColors.containerLightTheme,
+                                  ),
                                 ),
                               ),
                             ),

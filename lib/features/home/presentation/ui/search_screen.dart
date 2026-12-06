@@ -67,6 +67,7 @@ class SearchScreen extends StatelessWidget {
                                 name: "test",
                                 price: "99",
                               ),
+                              productId: 0,
                             );
                           },
                           itemCount: 6,
@@ -81,7 +82,7 @@ class SearchScreen extends StatelessWidget {
                           crossAxisSpacing: 18.w,
                         ),
                         itemBuilder: (context, index) {
-                          return BookItem(product: state.products?[index]);
+                          return BookItem(product: state.products?[index],productId: state.products?[index].id??0,);
                         },
                         itemCount: state.products?.length,
                       );

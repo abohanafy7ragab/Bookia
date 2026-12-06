@@ -1,6 +1,7 @@
 import 'package:bookia/core/routes/app_routes.dart';
 import 'package:bookia/core/theme/app_colors.dart';
 import 'package:bookia/core/theme/app_text_style.dart';
+import 'package:bookia/features/cart/presentation/cubit/add_to_cart_cubit.dart';
 import 'package:bookia/features/home/data/models/Books_model.dart';
 import 'package:bookia/features/home/presentation/cubit/cubit/slider_cubit.dart';
 import 'package:bookia/features/home/presentation/cubit/home_cubit.dart';
@@ -23,6 +24,32 @@ class HomeScreen extends StatelessWidget {
         child: CustomScrollView(
           slivers: [
             // 10.verticalSpace,
+            SliverToBoxAdapter(
+              child: BlocListener<AddToCartCubit,AddToCartState>(listener:(context, state) {
+                if (state is AddToCartSuccess) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Added to cart'),
+                        backgroundColor: Colors.green,
+                        behavior: SnackBarBehavior.floating,
+                        duration: Duration(seconds: 2),
+                      ),
+                    );
+                  }else if(state is AddToCartError){
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Failed to add to cart'),
+                        backgroundColor: Colors.green,
+                        behavior: SnackBarBehavior.floating,
+                        duration: Duration(seconds: 2),
+                      ),
+                    );
+                  }
+              },
+              child: SizedBox.shrink(),
+              ),
+              
+            ),
             SliverAppBar(
               pinned: true,
               elevation: 0,
@@ -140,6 +167,7 @@ class HomeScreen extends StatelessWidget {
                             name: "test",
                             price: "99",
                           ),
+                          productId: 0,
                         );
                       },
                       itemCount: 6,
@@ -154,7 +182,7 @@ class HomeScreen extends StatelessWidget {
                       crossAxisSpacing: 18.h,
                     ),
                     itemBuilder: (context, index) {
-                      return BookItem(product: state.products?[index]);
+                      return BookItem(product: state.products?[index],productId: state.products?[index].id??0);
                     },
                     itemCount: state.products?.length,
                   );

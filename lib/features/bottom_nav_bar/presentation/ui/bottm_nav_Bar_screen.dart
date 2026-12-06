@@ -1,4 +1,6 @@
 import 'package:bookia/core/theme/app_colors.dart';
+import 'package:bookia/features/cart/presentation/cubit/add_to_cart_cubit.dart';
+import 'package:bookia/features/cart/presentation/cubit/cubit/update_cart_cubit.dart';
 import 'package:bookia/features/cart/presentation/ui/cart_screen.dart';
 import 'package:bookia/features/home/presentation/cubit/cubit/slider_cubit.dart';
 import 'package:bookia/features/home/presentation/cubit/home_cubit.dart';
@@ -20,21 +22,33 @@ class _BottmNavBarScreenState extends State<BottmNavBarScreen> {
   int index = 0;
   List<Widget> screens = [
     // داخل قائمة الشاشات في BottomNavBarScreen
-  MultiBlocProvider(
-    providers: [
-      BlocProvider(create: (_) => HomeCubit()..getBestSellerBooks()),
-      BlocProvider(create: (_) => SliderCubit()..getSlider()),
-    ],
-    child: HomeScreen(),
-  ),
-    CartScreen(),
-    BlocProvider(create: (context) => ProfileCubit()..getProfile(),
-     child: ProfileScreen()),
+    MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => HomeCubit()..getBestSellerBooks()),
+        BlocProvider(create: (_) => SliderCubit()..getSlider()),
+        BlocProvider(create: (_) => AddToCartCubit()),
+      ],
+      child: HomeScreen(),
+    ),
+    MultiBlocProvider(
+        providers: [
+        BlocProvider(create: (_)=>AddToCartCubit()..cart()),
+        BlocProvider(create: (_)=>UpdateCartCubit()),
+      ],
+        child: CartScreen()),
+    BlocProvider(
+      create: (context) => ProfileCubit()..getProfile(),
+      child: ProfileScreen(),
+    ),
   ];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: index == 0 ? screens[0] : index==3?screens[2]:screens[1],
+      body: index == 0
+          ? screens[0]
+          : index == 3
+          ? screens[2]
+          : screens[1],
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
         selectedItemColor: AppColors.main,
