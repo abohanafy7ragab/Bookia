@@ -1,6 +1,8 @@
+import 'package:bookia/core/routes/app_routes.dart';
 import 'package:bookia/core/theme/app_colors.dart';
 import 'package:bookia/core/theme/app_text_style.dart';
 import 'package:bookia/features/cart/data/models/cart.dart';
+import 'package:bookia/features/cart/presentation/cubit/add_to_cart_cubit.dart';
 import 'package:bookia/features/cart/presentation/cubit/cubit/update_cart_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -26,11 +28,18 @@ class CartItem2 extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Image.network(
-            "${cartItem.itemProductImage}",
-            height: 105.h,
-            width: 94.w,
-            fit: BoxFit.cover,
+          GestureDetector(
+            onTap: () {
+              Navigator.pushNamed(context, AppRoutes.bookDetailsScreen,
+              arguments: cartItem.itemProductId
+              );
+            },
+            child: Image.network(
+              "${cartItem.itemProductImage}",
+              height: 105.h,
+              width: 94.w,
+              fit: BoxFit.cover,
+            ),
           ),
           20.horizontalSpace,
           SizedBox(
@@ -46,7 +55,9 @@ class CartItem2 extends StatelessWidget {
                     Expanded(
                       child: Text(
                         "${cartItem.itemProductName}",
-                        style: AppTextStyle.f20regular.copyWith(fontSize: 18.sp),
+                        style: AppTextStyle.f20regular.copyWith(
+                          fontSize: 18.sp,
+                        ),
                         overflow: TextOverflow.ellipsis,
                         maxLines: 1,
                       ),
@@ -79,12 +90,12 @@ class CartItem2 extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           GestureDetector(
-                            onTap: () {
-                              context.read<UpdateCartCubit>().updateCart(
+                            onTap: () async {
+                              await context.read<UpdateCartCubit>().updateCart(
                                 cartItem.itemId ?? 0,
-                                cartItem.itemQuantity ?? 4 + 1,
+                                (cartItem.itemQuantity ?? 4 )+ 1,
                               );
-                              // context.read<AddToCartCubit>().cart2();
+                              context.read<AddToCartCubit>().cart();
                             },
                             child: Container(
                               width: 30,
@@ -100,12 +111,12 @@ class CartItem2 extends StatelessWidget {
                             style: AppTextStyle.f18Black600,
                           ),
                           GestureDetector(
-                            onTap: () {
-                              context.read<UpdateCartCubit>().updateCart(
+                            onTap: ()async {
+                             await context.read<UpdateCartCubit>().updateCart(
                                 cartItem.itemId ?? 0,
-                                cartItem.itemQuantity ?? 4 - 1,
+                                (cartItem.itemQuantity ?? 4) - 1,
                               );
-                              // context.read<AddToCartCubit>().cart2();
+                              context.read<AddToCartCubit>().cart();
                             },
                             child: Container(
                               width: 30,

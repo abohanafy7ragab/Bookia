@@ -1,0 +1,18 @@
+import 'package:bookia/core/networking/dio_factory.dart';
+import 'package:bookia/features/wishlist/data/model/wishlist.dart';
+
+class WishlistRepo {
+  static getWishlist() async {
+    try {
+      final response = await DioFactory.dio?.get("/wishlist");
+      if (response?.statusCode == 200) {
+        final Wishlist wishList = Wishlist.fromJson(response?.data);
+        return wishList;
+      } else {
+        return false;
+      }
+    } catch (e) {
+      return false;
+    }
+  }
+}

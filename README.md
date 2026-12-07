@@ -41,3 +41,6 @@
 
 #password changed
 <img width="695" height="1470" alt="image" src="https://github.com/user-attachments/assets/127657b4-fd1f-420f-8cfc-db4d184f4805" />
+
+#wishlist screen
+<img width="670" height="1415" alt="image" src="https://github.com/user-attachments/assets/6615ce81-6627-4aff-841b-8f12f220b350" />

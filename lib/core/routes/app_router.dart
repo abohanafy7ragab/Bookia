@@ -20,6 +20,8 @@ import 'package:bookia/features/home/presentation/ui/search_screen.dart';
 import 'package:bookia/features/profile/presentation/cubit/profile_cubit.dart';
 import 'package:bookia/features/profile/presentation/ui/profile_screen.dart';
 import 'package:bookia/features/welcome/presentation/ui/welcome_screen.dart';
+import 'package:bookia/features/wishlist/presentation/cubit/wishlist_cubit.dart';
+import 'package:bookia/features/wishlist/presentation/ui/wishlist_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -105,6 +107,14 @@ class AppRouter {
             BlocProvider(create: (_)=>UpdateCartCubit()),
           ],
            child: CartScreen())
+        );
+      case AppRoutes.wishlistScreen:
+        return MaterialPageRoute(
+          builder: (_) => MultiBlocProvider(
+           providers: [
+            BlocProvider(create: (_)=>WishlistCubit()..wishlist()),
+          ],
+           child: WishlistScreen())
         );
     }
     return null;

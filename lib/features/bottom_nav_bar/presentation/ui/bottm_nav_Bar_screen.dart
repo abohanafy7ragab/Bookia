@@ -7,6 +7,8 @@ import 'package:bookia/features/home/presentation/cubit/home_cubit.dart';
 import 'package:bookia/features/home/presentation/ui/home_screen.dart';
 import 'package:bookia/features/profile/presentation/cubit/profile_cubit.dart';
 import 'package:bookia/features/profile/presentation/ui/profile_screen.dart';
+import 'package:bookia/features/wishlist/presentation/cubit/wishlist_cubit.dart';
+import 'package:bookia/features/wishlist/presentation/ui/wishlist_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -31,6 +33,11 @@ class _BottmNavBarScreenState extends State<BottmNavBarScreen> {
       child: HomeScreen(),
     ),
     MultiBlocProvider(
+    providers: [
+      BlocProvider(create: (_)=>WishlistCubit()..wishlist()),
+    ],
+    child: WishlistScreen()),
+    MultiBlocProvider(
         providers: [
         BlocProvider(create: (_)=>AddToCartCubit()..cart()),
         BlocProvider(create: (_)=>UpdateCartCubit()),
@@ -44,11 +51,7 @@ class _BottmNavBarScreenState extends State<BottmNavBarScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: index == 0
-          ? screens[0]
-          : index == 3
-          ? screens[2]
-          : screens[1],
+      body: screens[index],
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
         selectedItemColor: AppColors.main,
