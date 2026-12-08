@@ -47,4 +47,20 @@ class CartRepo {
       return false;
     }
   }
+
+  static removeFromCart(int cartItemId) async {
+    try {
+      final response = await DioFactory.dio?.post(
+        "/remove-from-cart",
+        data: {"cart_item_id": cartItemId},
+      );
+      if (response?.statusCode == 200) {
+        return true;
+      } else {
+        return false;
+      }
+    } catch (e) {
+      return false;
+    }
+  }
 }

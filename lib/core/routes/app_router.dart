@@ -7,6 +7,7 @@ import 'package:bookia/features/book_details/presentation/ui/book_details_screen
 import 'package:bookia/features/bottom_nav_bar/presentation/ui/bottm_nav_Bar_screen.dart';
 import 'package:bookia/features/cart/presentation/cubit/add_to_cart_cubit.dart';
 import 'package:bookia/features/cart/presentation/cubit/cubit/update_cart_cubit.dart';
+import 'package:bookia/features/cart/presentation/cubit/remove_from_cart_cubit.dart';
 import 'package:bookia/features/cart/presentation/ui/cart_screen.dart';
 import 'package:bookia/features/forget_password/presentation/cubit/forget_password_cubit.dart';
 import 'package:bookia/features/forget_password/presentation/ui/create_new_password_screen.dart';
@@ -20,6 +21,8 @@ import 'package:bookia/features/home/presentation/ui/search_screen.dart';
 import 'package:bookia/features/profile/presentation/cubit/profile_cubit.dart';
 import 'package:bookia/features/profile/presentation/ui/profile_screen.dart';
 import 'package:bookia/features/welcome/presentation/ui/welcome_screen.dart';
+import 'package:bookia/features/wishlist/presentation/cubit/cubit/add_to_wishlist_cubit.dart';
+import 'package:bookia/features/wishlist/presentation/cubit/cubit/remove_from_wishlist_cubit.dart';
 import 'package:bookia/features/wishlist/presentation/cubit/wishlist_cubit.dart';
 import 'package:bookia/features/wishlist/presentation/ui/wishlist_screen.dart';
 import 'package:flutter/material.dart';
@@ -49,6 +52,7 @@ class AppRouter {
                     create: (_) => HomeCubit()..getBestSellerBooks(),
                   ),
                   BlocProvider(create: (_) => SliderCubit()..getSlider()),
+                  BlocProvider(create: (_) => AddToWishlistCubit()),
                 ],
                 child: HomeScreen(),
               ),
@@ -75,10 +79,15 @@ class AppRouter {
             BlocProvider(create: (_)=>AddToCartCubit()),
             BlocProvider(create: (_)=>BookDetailsCubit()..getDetails(id)),
           ],
-           child: BookDetailsScreen())
+           child: BookDetailsScreen(bookId: id,))
         );
       case AppRoutes.bottomNavBarScreen:
-        return MaterialPageRoute(builder: (_) => BottmNavBarScreen());
+        return MaterialPageRoute(builder: (_) => MultiBlocProvider(
+          providers: [
+            BlocProvider(create: (_)=>WishlistCubit()),
+            BlocProvider(create: (_)=>AddToCartCubit()),
+          ],
+          child: BottmNavBarScreen()));
       case AppRoutes.forgetPasswordScreen:
         return MaterialPageRoute(
           builder: (_) => BlocProvider(
@@ -105,6 +114,7 @@ class AppRouter {
            providers: [
             BlocProvider(create: (_)=>AddToCartCubit()..cart()),
             BlocProvider(create: (_)=>UpdateCartCubit()),
+            BlocProvider(create: (_)=>RemoveFromCartCubit()),
           ],
            child: CartScreen())
         );
@@ -113,6 +123,7 @@ class AppRouter {
           builder: (_) => MultiBlocProvider(
            providers: [
             BlocProvider(create: (_)=>WishlistCubit()..wishlist()),
+            BlocProvider(create: (_)=>RemoveFromWishlistCubit()),
           ],
            child: WishlistScreen())
         );

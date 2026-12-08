@@ -1,12 +1,15 @@
 import 'package:bookia/core/theme/app_colors.dart';
 import 'package:bookia/features/cart/presentation/cubit/add_to_cart_cubit.dart';
 import 'package:bookia/features/cart/presentation/cubit/cubit/update_cart_cubit.dart';
+import 'package:bookia/features/cart/presentation/cubit/remove_from_cart_cubit.dart';
 import 'package:bookia/features/cart/presentation/ui/cart_screen.dart';
 import 'package:bookia/features/home/presentation/cubit/cubit/slider_cubit.dart';
 import 'package:bookia/features/home/presentation/cubit/home_cubit.dart';
 import 'package:bookia/features/home/presentation/ui/home_screen.dart';
 import 'package:bookia/features/profile/presentation/cubit/profile_cubit.dart';
 import 'package:bookia/features/profile/presentation/ui/profile_screen.dart';
+import 'package:bookia/features/wishlist/presentation/cubit/cubit/add_to_wishlist_cubit.dart';
+import 'package:bookia/features/wishlist/presentation/cubit/cubit/remove_from_wishlist_cubit.dart';
 import 'package:bookia/features/wishlist/presentation/cubit/wishlist_cubit.dart';
 import 'package:bookia/features/wishlist/presentation/ui/wishlist_screen.dart';
 import 'package:flutter/material.dart';
@@ -28,21 +31,25 @@ class _BottmNavBarScreenState extends State<BottmNavBarScreen> {
       providers: [
         BlocProvider(create: (_) => HomeCubit()..getBestSellerBooks()),
         BlocProvider(create: (_) => SliderCubit()..getSlider()),
-        BlocProvider(create: (_) => AddToCartCubit()),
+        BlocProvider(create: (_) => AddToWishlistCubit()),
       ],
       child: HomeScreen(),
     ),
     MultiBlocProvider(
-    providers: [
-      BlocProvider(create: (_)=>WishlistCubit()..wishlist()),
-    ],
-    child: WishlistScreen()),
-    MultiBlocProvider(
-        providers: [
-        BlocProvider(create: (_)=>AddToCartCubit()..cart()),
-        BlocProvider(create: (_)=>UpdateCartCubit()),
+      providers: [
+        BlocProvider(create: (_) => WishlistCubit()..wishlist()),
+        BlocProvider(create: (_) => RemoveFromWishlistCubit()),
       ],
-        child: CartScreen()),
+      child: WishlistScreen(),
+    ),
+    MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => AddToCartCubit()..cart()),
+        BlocProvider(create: (_) => UpdateCartCubit()),
+        BlocProvider(create: (_) => RemoveFromCartCubit()),
+      ],
+      child: CartScreen(),
+    ),
     BlocProvider(
       create: (context) => ProfileCubit()..getProfile(),
       child: ProfileScreen(),
@@ -51,7 +58,7 @@ class _BottmNavBarScreenState extends State<BottmNavBarScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: screens[index],
+      body: IndexedStack(index: index, children: screens),
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
         selectedItemColor: AppColors.main,

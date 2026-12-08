@@ -4,6 +4,7 @@ import 'package:bookia/core/widgets/app_button.dart';
 import 'package:bookia/features/cart/data/models/cart.dart';
 import 'package:bookia/features/cart/presentation/cubit/add_to_cart_cubit.dart';
 import 'package:bookia/features/cart/presentation/cubit/cubit/update_cart_cubit.dart';
+import 'package:bookia/features/cart/presentation/cubit/remove_from_cart_cubit.dart';
 import 'package:bookia/features/cart/presentation/ui/widgets/cart_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -47,6 +48,29 @@ class CartScreen extends StatelessWidget {
                   },
                   child: SizedBox.shrink(),
                   ),
+                   BlocListener<RemoveFromCartCubit,RemoveFromCartState>(listener:(context, state) {
+                if (state is RemoveFromCartSuccess) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('removed from cart'),
+                        backgroundColor: Colors.green,
+                        behavior: SnackBarBehavior.floating,
+                        duration: Duration(seconds: 2),
+                      ),
+                    );
+                  }else if(state is RemoveFromCartError){
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Failed to remove from cart'),
+                        backgroundColor: Colors.green,
+                        behavior: SnackBarBehavior.floating,
+                        duration: Duration(seconds: 2),
+                      ),
+                    );
+                  }
+              },
+              child: SizedBox.shrink(),
+              ),
                   11.verticalSpace,
                   Align(
                     alignment: Alignment.center,

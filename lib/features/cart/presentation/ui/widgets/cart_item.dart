@@ -4,6 +4,7 @@ import 'package:bookia/core/theme/app_text_style.dart';
 import 'package:bookia/features/cart/data/models/cart.dart';
 import 'package:bookia/features/cart/presentation/cubit/add_to_cart_cubit.dart';
 import 'package:bookia/features/cart/presentation/cubit/cubit/update_cart_cubit.dart';
+import 'package:bookia/features/cart/presentation/cubit/remove_from_cart_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -30,8 +31,10 @@ class CartItem2 extends StatelessWidget {
         children: [
           GestureDetector(
             onTap: () {
-              Navigator.pushNamed(context, AppRoutes.bookDetailsScreen,
-              arguments: cartItem.itemProductId
+              Navigator.pushNamed(
+                context,
+                AppRoutes.bookDetailsScreen,
+                arguments: cartItem.itemProductId,
               );
             },
             child: Image.network(
@@ -62,13 +65,21 @@ class CartItem2 extends StatelessWidget {
                         maxLines: 1,
                       ),
                     ),
-                    Container(
-                      padding: EdgeInsets.all(.1.r),
-                      decoration: BoxDecoration(
-                        border: Border.all(width: 2),
-                        borderRadius: BorderRadius.circular(13.r),
+                    GestureDetector(
+                      onTap: () async {
+                        await context.read<RemoveFromCartCubit>().removeFromCart(
+                          cartItem.itemId ?? 0,
+                        );
+                        context.read<AddToCartCubit>().cart();
+                      },
+                      child: Container(
+                        padding: EdgeInsets.all(.1.r),
+                        decoration: BoxDecoration(
+                          border: Border.all(width: 2),
+                          borderRadius: BorderRadius.circular(13.r),
+                        ),
+                        child: Center(child: Icon(Icons.close)),
                       ),
-                      child: Center(child: Icon(Icons.close)),
                     ),
                   ],
                 ),
@@ -93,7 +104,7 @@ class CartItem2 extends StatelessWidget {
                             onTap: () async {
                               await context.read<UpdateCartCubit>().updateCart(
                                 cartItem.itemId ?? 0,
-                                (cartItem.itemQuantity ?? 4 )+ 1,
+                                (cartItem.itemQuantity ?? 4) + 1,
                               );
                               context.read<AddToCartCubit>().cart();
                             },
@@ -111,8 +122,8 @@ class CartItem2 extends StatelessWidget {
                             style: AppTextStyle.f18Black600,
                           ),
                           GestureDetector(
-                            onTap: ()async {
-                             await context.read<UpdateCartCubit>().updateCart(
+                            onTap: () async {
+                              await context.read<UpdateCartCubit>().updateCart(
                                 cartItem.itemId ?? 0,
                                 (cartItem.itemQuantity ?? 4) - 1,
                               );

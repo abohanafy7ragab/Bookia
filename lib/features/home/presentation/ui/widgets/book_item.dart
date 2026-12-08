@@ -1,8 +1,9 @@
 import 'package:bookia/core/routes/app_routes.dart';
 import 'package:bookia/core/theme/app_colors.dart';
 import 'package:bookia/core/theme/app_text_style.dart';
-import 'package:bookia/features/cart/presentation/cubit/add_to_cart_cubit.dart';
 import 'package:bookia/features/home/data/models/Books_model.dart';
+import 'package:bookia/features/wishlist/presentation/cubit/cubit/add_to_wishlist_cubit.dart';
+import 'package:bookia/features/wishlist/presentation/cubit/wishlist_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -64,22 +65,23 @@ class BookItem extends StatelessWidget {
                     style: AppTextStyle.bookPriceItem,
                   ),
                   GestureDetector(
-                    onTap: () {
-                      context.read<AddToCartCubit>().addToCart(productId);
+                    onTap: () async {
+                      // context.read<AddToCartCubit>().addToCart(productId);
+                      await context.read<AddToWishlistCubit>().addToWishlist(
+                        productId,
+                      );
+                      context.read<WishlistCubit>().wishlist();
                     },
                     child: Container(
-                      width: 73.w,
-                      height: 28.h,
+                      // padding: EdgeInsets.all(0.r),
+                      width: 22.w,
+                      height: 22.h,
                       decoration: BoxDecoration(
-                        color: AppColors.dark,
-                        borderRadius: BorderRadius.circular(4),
+                        // color: AppColors.dark,
+                        border: BoxBorder.all(width: 2),
+                        borderRadius: BorderRadius.circular(11.r),
                       ),
-                      child: Center(
-                        child: Text(
-                          "buy",
-                          style: TextStyle(color: Colors.white),
-                        ),
-                      ),
+                      child: Center(child: Icon(Icons.add, size: 16.r)),
                     ),
                   ),
                 ],

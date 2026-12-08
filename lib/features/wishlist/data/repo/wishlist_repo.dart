@@ -15,4 +15,37 @@ class WishlistRepo {
       return false;
     }
   }
+
+  static addToWishlist(int productId) async {
+    try {
+      final response = await DioFactory.dio?.post(
+        "/add-to-wishlist",
+        data: {"product_id": productId},
+      );
+      if (response?.statusCode == 200) {
+        return true;
+      } else {
+        return false;
+      }
+    } catch (e) {
+      return false;
+    }
+  }
+  
+  static removeFormWishlist(int productId) async {
+    try {
+      final response = await DioFactory.dio?.post(
+        "/remove-from-wishlist",
+        data: {"product_id": productId},
+      );
+      if (response?.statusCode == 200) {
+        return true;
+      } else {
+        return false;
+      }
+    } catch (e) {
+      return false;
+    }
+  }
+
 }

@@ -1,5 +1,6 @@
 import 'package:bookia/core/theme/app_text_style.dart';
 import 'package:bookia/features/wishlist/data/model/wishlist.dart';
+import 'package:bookia/features/wishlist/presentation/cubit/cubit/remove_from_wishlist_cubit.dart';
 import 'package:bookia/features/wishlist/presentation/cubit/wishlist_cubit.dart';
 import 'package:bookia/features/wishlist/presentation/ui/widget/wishlist_book_item.dart';
 import 'package:flutter/material.dart';
@@ -69,6 +70,29 @@ class WishlistScreen extends StatelessWidget {
                 },
               ),
             ),
+            BlocListener<RemoveFromWishlistCubit,RemoveFromWishlistState>(listener:(context, state) {
+                if (state is RemoveFromWishlistSuccess) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Removed from wishlist'),
+                        backgroundColor: Colors.green,
+                        behavior: SnackBarBehavior.floating,
+                        duration: Duration(seconds: 2),
+                      ),
+                    );
+                  }else if(state is RemoveFromWishlistError){
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Failed to remove from wishlist'),
+                        backgroundColor: Colors.green,
+                        behavior: SnackBarBehavior.floating,
+                        duration: Duration(seconds: 2),
+                      ),
+                    );
+                  }
+              },
+              child: SizedBox.shrink(),
+              ),
           ],
         ),
       ),

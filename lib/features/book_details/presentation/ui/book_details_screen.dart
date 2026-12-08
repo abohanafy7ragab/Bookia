@@ -11,7 +11,8 @@ import 'package:skeletonizer/skeletonizer.dart';
 
 class BookDetailsScreen extends StatelessWidget {
   // final Products? book;
-  const new({super.key});
+  final int bookId;
+  const new({super.key,required this.bookId});
 
   @override
   Widget build(BuildContext context) {
@@ -25,8 +26,9 @@ class BookDetailsScreen extends StatelessWidget {
                 return Skeletonizer(
                   child: Column(
                     children: [
-                      BlocListener<AddToCartCubit,AddToCartState>(listener:(context, state) {
-                        if (state is AddToCartSuccess) {
+                      BlocListener<AddToCartCubit, AddToCartState>(
+                        listener: (context, state) {
+                          if (state is AddToCartSuccess) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
                                 content: Text('Added to cart'),
@@ -35,7 +37,7 @@ class BookDetailsScreen extends StatelessWidget {
                                 duration: Duration(seconds: 2),
                               ),
                             );
-                          }else if(state is AddToCartError){
+                          } else if (state is AddToCartError) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
                                 content: Text('Failed to add to cart'),
@@ -45,8 +47,8 @@ class BookDetailsScreen extends StatelessWidget {
                               ),
                             );
                           }
-                      },
-                      child: SizedBox.shrink(),
+                        },
+                        child: SizedBox.shrink(),
                       ),
                       82.verticalSpace,
                       ClipRRect(
@@ -130,7 +132,7 @@ class BookDetailsScreen extends StatelessWidget {
                           GestureDetector(
                             onTap: () {
                               context.read<AddToCartCubit>().addToCart(
-                                state.bookDetails?.id??0,
+                                bookId
                               );
                             },
                             child: Container(
