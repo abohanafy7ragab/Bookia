@@ -96,7 +96,6 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     32.verticalSpace,
                     TextFormField(
-                      // obscureText: widget.isPassword && isObscure,
                       onTapOutside: (event) {
                         FocusManager.instance.primaryFocus?.unfocus();
                       },

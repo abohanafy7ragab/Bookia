@@ -1,3 +1,4 @@
+import 'package:bookia/core/routes/app_routes.dart';
 import 'package:bookia/core/theme/app_colors.dart';
 import 'package:bookia/core/theme/app_text_style.dart';
 import 'package:bookia/core/widgets/app_button.dart';
@@ -25,8 +26,9 @@ class CartScreen extends StatelessWidget {
             children: [
               Column(
                 children: [
-                      BlocListener<UpdateCartCubit,UpdateCartState>(listener:(context, state) {
-                    if (state is UpdateCartSuccess) {
+                  BlocListener<UpdateCartCubit, UpdateCartState>(
+                    listener: (context, state) {
+                      if (state is UpdateCartSuccess) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
                             content: Text('updated to cart'),
@@ -35,7 +37,7 @@ class CartScreen extends StatelessWidget {
                             duration: Duration(seconds: 2),
                           ),
                         );
-                      }else if(state is UpdateCartError){
+                      } else if (state is UpdateCartError) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
                             content: Text('Failed to Update cart item'),
@@ -45,32 +47,33 @@ class CartScreen extends StatelessWidget {
                           ),
                         );
                       }
-                  },
-                  child: SizedBox.shrink(),
+                    },
+                    child: SizedBox.shrink(),
                   ),
-                   BlocListener<RemoveFromCartCubit,RemoveFromCartState>(listener:(context, state) {
-                if (state is RemoveFromCartSuccess) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('removed from cart'),
-                        backgroundColor: Colors.green,
-                        behavior: SnackBarBehavior.floating,
-                        duration: Duration(seconds: 2),
-                      ),
-                    );
-                  }else if(state is RemoveFromCartError){
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Failed to remove from cart'),
-                        backgroundColor: Colors.green,
-                        behavior: SnackBarBehavior.floating,
-                        duration: Duration(seconds: 2),
-                      ),
-                    );
-                  }
-              },
-              child: SizedBox.shrink(),
-              ),
+                  BlocListener<RemoveFromCartCubit, RemoveFromCartState>(
+                    listener: (context, state) {
+                      if (state is RemoveFromCartSuccess) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('removed from cart'),
+                            backgroundColor: Colors.green,
+                            behavior: SnackBarBehavior.floating,
+                            duration: Duration(seconds: 2),
+                          ),
+                        );
+                      } else if (state is RemoveFromCartError) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('Failed to remove from cart'),
+                            backgroundColor: Colors.green,
+                            behavior: SnackBarBehavior.floating,
+                            duration: Duration(seconds: 2),
+                          ),
+                        );
+                      }
+                    },
+                    child: SizedBox.shrink(),
+                  ),
                   11.verticalSpace,
                   Align(
                     alignment: Alignment.center,
@@ -119,7 +122,17 @@ class CartScreen extends StatelessWidget {
                   ),
                 ],
               ),
-              Positioned(bottom: 4,left: 0,right: 0, child: AppButton(text: "Checkout")),
+              Positioned(
+                bottom: 4,
+                left: 0,
+                right: 0,
+                child: AppButton(
+                  text: "Checkout",
+                  onTap: () {
+                    Navigator.pushNamed(context, AppRoutes.placeOrderScreen);
+                  },
+                ),
+              ),
               Positioned(
                 right: 0,
                 left: 0,
@@ -158,38 +171,38 @@ class CartScreen extends StatelessWidget {
                           ],
                         ),
                       );
-                    }else if(state is CartError){
+                    } else if (state is CartError) {
                       return Container(
-                      margin: EdgeInsets.symmetric(horizontal: 15.w),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text("Total", style: AppTextStyle.f20gray700),
-                          Text(
-                            "0.00",
-                            style: AppTextStyle.f20regular.copyWith(
-                              fontWeight: FontWeight(700),
+                        margin: EdgeInsets.symmetric(horizontal: 15.w),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text("Total", style: AppTextStyle.f20gray700),
+                            Text(
+                              "0.00",
+                              style: AppTextStyle.f20regular.copyWith(
+                                fontWeight: FontWeight(700),
+                              ),
                             ),
-                          ),
-                        ],
-                      ),
-                    );
-                    }else{
+                          ],
+                        ),
+                      );
+                    } else {
                       return Container(
-                      margin: EdgeInsets.symmetric(horizontal: 15.w),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text("Total", style: AppTextStyle.f20gray700),
-                          Text(
-                            "0",
-                            style: AppTextStyle.f20regular.copyWith(
-                              fontWeight: FontWeight(700),
+                        margin: EdgeInsets.symmetric(horizontal: 15.w),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text("Total", style: AppTextStyle.f20gray700),
+                            Text(
+                              "0",
+                              style: AppTextStyle.f20regular.copyWith(
+                                fontWeight: FontWeight(700),
+                              ),
                             ),
-                          ),
-                        ],
-                      ),
-                    );
+                          ],
+                        ),
+                      );
                     }
                   },
                 ),

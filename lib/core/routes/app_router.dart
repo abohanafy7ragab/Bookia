@@ -18,6 +18,7 @@ import 'package:bookia/features/home/presentation/cubit/cubit/slider_cubit.dart'
 import 'package:bookia/features/home/presentation/cubit/home_cubit.dart';
 import 'package:bookia/features/home/presentation/ui/home_screen.dart';
 import 'package:bookia/features/home/presentation/ui/search_screen.dart';
+import 'package:bookia/features/place_order/presentation/ui/place_order_screen.dart';
 import 'package:bookia/features/profile/presentation/cubit/profile_cubit.dart';
 import 'package:bookia/features/profile/presentation/ui/profile_screen.dart';
 import 'package:bookia/features/welcome/presentation/ui/welcome_screen.dart';
@@ -126,6 +127,10 @@ class AppRouter {
             BlocProvider(create: (_)=>RemoveFromWishlistCubit()),
           ],
            child: WishlistScreen())
+        );
+      case AppRoutes.placeOrderScreen:
+        return MaterialPageRoute(
+          builder: (_) => PlaceOrderScreen()
         );
     }
     return null;

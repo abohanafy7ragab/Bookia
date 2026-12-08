@@ -44,3 +44,6 @@
 
 #wishlist screen
 <img width="670" height="1415" alt="image" src="https://github.com/user-attachments/assets/6615ce81-6627-4aff-841b-8f12f220b350" />
+
+#place order screen
+<img width="700" height="1480" alt="image" src="https://github.com/user-attachments/assets/f2dbf820-bc06-452e-8050-ae8dd8f65ff0" />
