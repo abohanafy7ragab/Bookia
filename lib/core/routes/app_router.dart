@@ -18,6 +18,7 @@ import 'package:bookia/features/home/presentation/cubit/cubit/slider_cubit.dart'
 import 'package:bookia/features/home/presentation/cubit/home_cubit.dart';
 import 'package:bookia/features/home/presentation/ui/home_screen.dart';
 import 'package:bookia/features/home/presentation/ui/search_screen.dart';
+import 'package:bookia/features/place_order/presentation/cubit/place_order_cubit.dart';
 import 'package:bookia/features/place_order/presentation/ui/place_order_screen.dart';
 import 'package:bookia/features/profile/presentation/cubit/profile_cubit.dart';
 import 'package:bookia/features/profile/presentation/ui/profile_screen.dart';
@@ -130,7 +131,11 @@ class AppRouter {
         );
       case AppRoutes.placeOrderScreen:
         return MaterialPageRoute(
-          builder: (_) => PlaceOrderScreen()
+          builder: (_) => MultiBlocProvider(
+            providers: [
+              BlocProvider(create: (_)=>PlaceOrderCubit()..getOrder())
+            ],
+            child: PlaceOrderScreen())
         );
     }
     return null;
